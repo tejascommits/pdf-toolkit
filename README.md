@@ -1,17 +1,10 @@
----
-title: PDF Toolkit
-emoji: 📄
-colorFrom: indigo
-colorTo: purple
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Merge, split, rotate, extract, compress, and lock PDFs
----
+# PDF Toolkit
 
-# PDF Toolkit — Python Web Application
+**Live Demo (100% free forever, zero server):** https://tejascommits.github.io/pdf-toolkit/
 
-A clean, local, offline-ready **PDF Toolkit** website built with **FastAPI**, **PyPDF**, **PyMuPDF**, **Pillow**, and vanilla HTML/CSS/JS.
+A clean, private **PDF Toolkit** available in **two editions** inside this repository:
+1. **Static Browser Edition (`docs/`)** — Deployed free forever on GitHub Pages (also works on Hugging Face Static Spaces). Runs 100% client-side using `pdf-lib`, `PDF.js`, `JSZip`, and `@pdfsmaller/pdf-encrypt` — files never leave the user's device.
+2. **Python FastAPI Edition (`main.py`)** — Full server-side REST API & web app built with **FastAPI**, **PyPDF**, **PyMuPDF**, **Pillow**, and **cryptography** (great for local use or college project demos).
 
 All files are processed in memory and are never stored on disk.
 

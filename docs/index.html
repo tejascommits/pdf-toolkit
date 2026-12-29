@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Toolkit — Free Private PDF Utilities</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="./logo.svg" alt="" class="brand-mark" width="44" height="44">
+        <div>
+          <h1 class="brand-title">PDF Toolkit</h1>
+          <p class="brand-subtitle">Fast, private PDF utilities — runs 100% in your browser</p>
+        </div>
+      </div>
+      <span class="pill-badge">7 Tools • Free Forever</span>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <nav class="tool-grid" aria-label="PDF tools">
+      <button type="button" class="tool-card active" data-tool="merge" aria-pressed="true">
+        <span class="tool-icon icon-indigo" aria-hidden="true">⊕</span>
+        <span class="tool-name">Merge PDFs</span>
+        <span class="tool-desc">Combine multiple files in order</span>
+      </button>
+      <button type="button" class="tool-card" data-tool="split" aria-pressed="false">
+        <span class="tool-icon icon-teal" aria-hidden="true">✂</span>
+        <span class="tool-name">Split / Extract</span>
+        <span class="tool-desc">Pick ranges or split all pages</span>
+      </button>
+      <button type="button" class="tool-card" data-tool="rotate" aria-pressed="false">
+        <span class="tool-icon icon-amber" aria-hidden="true">↻</span>
+        <span class="tool-name">Rotate Pages</span>
+        <span class="tool-desc">Turn pages 90°, 180°, or 270°</span>
+      </button>
+      <button type="button" class="tool-card" data-tool="images" aria-pressed="false">
+        <span class="tool-icon icon-pink" aria-hidden="true">▣</span>
+        <span class="tool-name">Images to PDF</span>
+        <span class="tool-desc">Pack JPG, PNG, WebP into one PDF</span>
+      </button>
+      <button type="button" class="tool-card" data-tool="extract" aria-pressed="false">
+        <span class="tool-icon icon-blue" aria-hidden="true">≡</span>
+        <span class="tool-name">Extract Text</span>
+        <span class="tool-desc">Copy or download readable text</span>
+      </button>
+      <button type="button" class="tool-card" data-tool="compress" aria-pressed="false">
+        <span class="tool-icon icon-green" aria-hidden="true">⇣</span>
+        <span class="tool-name">Compress PDF</span>
+        <span class="tool-desc">Shrink file size with stats</span>
+      </button>
+      <button type="button" class="tool-card" data-tool="security" aria-pressed="false">
+        <span class="tool-icon icon-slate" aria-hidden="true">⚿</span>
+        <span class="tool-name">Protect / Unlock</span>
+        <span class="tool-desc">AES-256 lock or remove password</span>
+      </button>
+    </nav>
+
+    <section class="panel" aria-labelledby="panel-title">
+      <div class="panel-header">
+        <div>
+          <h2 id="panel-title">Merge PDFs</h2>
+          <p id="panel-desc" class="muted">Upload two or more PDF files, arrange their order, and download a single combined PDF.</p>
+        </div>
+        <button type="button" id="clear-btn" class="btn btn-ghost" hidden>Clear files</button>
+      </div>
+
+      <form id="tool-form" novalidate>
+        <!-- Dropzone -->
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload files by clicking or dragging and dropping">
+          <input id="file-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+          <div class="dropzone-icon" aria-hidden="true">↑</div>
+          <p class="dropzone-title"><span id="dropzone-label">Drop PDF files here</span> or <span class="link-text">browse</span></p>
+          <p id="dropzone-hint" class="dropzone-hint">Supports multiple PDFs • Processed privately in your browser</p>
+        </div>
+
+        <!-- Selected Files List -->
+        <ul id="file-list" class="file-list" aria-label="Selected files"></ul>
+
+        <!-- Tool-Specific Options -->
+        <div id="options-split" class="options-block" hidden>
+          <div class="field">
+            <span class="field-label">Split Mode</span>
+            <div class="segmented" role="radiogroup" aria-label="Split mode">
+              <label class="seg-option">
+                <input type="radio" name="splitMode" value="range" checked>
+                <span>Extract selected pages</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="splitMode" value="all">
+                <span>Split every page (ZIP)</span>
+              </label>
+            </div>
+          </div>
+          <div id="split-range-wrap" class="field">
+            <label class="field-label" for="split-pages">Page range</label>
+            <input id="split-pages" type="text" class="text-input" placeholder="e.g. 1-3, 5, 7">
+            <p class="field-hint">Uses 1-based page numbers separated by commas.</p>
+          </div>
+        </div>
+
+        <div id="options-rotate" class="options-block" hidden>
+          <div class="field">
+            <span class="field-label">Rotation Angle (Clockwise)</span>
+            <div class="segmented" role="radiogroup" aria-label="Rotation angle">
+              <label class="seg-option">
+                <input type="radio" name="rotateAngle" value="90" checked>
+                <span>90°</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="rotateAngle" value="180">
+                <span>180°</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="rotateAngle" value="270">
+                <span>270°</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="rotate-pages">Pages to rotate <span class="muted">(optional)</span></label>
+            <input id="rotate-pages" type="text" class="text-input" placeholder="Leave blank for all pages, or e.g. 1, 3-4">
+          </div>
+        </div>
+
+        <div id="options-compress" class="options-block" hidden>
+          <div class="field">
+            <span class="field-label">Compression Mode</span>
+            <div class="segmented" role="radiogroup" aria-label="Compression mode">
+              <label class="seg-option">
+                <input type="radio" name="compressMode" value="preset" checked>
+                <span>Preset Level</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="compressMode" value="target">
+                <span>Custom Target Size</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="compress-preset-wrap" class="field">
+            <span class="field-label">Compression Level</span>
+            <div class="segmented" role="radiogroup" aria-label="Compression level">
+              <label class="seg-option">
+                <input type="radio" name="compressLevel" value="low">
+                <span>Low (Best Quality)</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="compressLevel" value="medium" checked>
+                <span>Medium (Balanced)</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="compressLevel" value="high">
+                <span>High (Smallest)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="compress-target-wrap" class="field" hidden>
+            <label class="field-label" for="compress-target-size">Maximum desired size</label>
+            <div class="size-target-row">
+              <input id="compress-target-size" type="number" class="text-input size-input" min="1" step="any" placeholder="e.g. 200">
+              <select id="compress-target-unit" class="unit-select" aria-label="Target size unit">
+                <option value="KB" selected>KB</option>
+                <option value="MB">MB</option>
+              </select>
+            </div>
+            <p class="field-hint">Automatically optimizes page resolution and JPEG quality to fit under this size.</p>
+          </div>
+        </div>
+
+        <div id="options-security" class="options-block" hidden>
+          <div class="field">
+            <span class="field-label">Action</span>
+            <div class="segmented" role="radiogroup" aria-label="Security action">
+              <label class="seg-option">
+                <input type="radio" name="securityMode" value="protect" checked>
+                <span>Add Password</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="securityMode" value="unlock">
+                <span>Unlock PDF</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pdf-password">Password</label>
+            <div class="password-row">
+              <input id="pdf-password" type="password" class="text-input" placeholder="Enter password" autocomplete="new-password">
+              <button type="button" id="toggle-password" class="btn btn-ghost">Show</button>
+            </div>
+            <p class="field-hint">Encrypted and unlocked right inside your browser using Web Crypto &amp; PDF.js.</p>
+          </div>
+        </div>
+
+        <!-- Status Banner -->
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Primary Action -->
+        <div class="actions-row">
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            <span id="submit-label">Merge &amp; Download PDF</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Extracted Text Output -->
+      <div id="text-result" class="text-result" hidden>
+        <div class="text-result-header">
+          <div id="text-stats" class="stats-row"></div>
+          <div class="text-actions">
+            <button type="button" id="copy-text-btn" class="btn btn-ghost">Copy text</button>
+            <button type="button" id="download-text-btn" class="btn btn-secondary">Download .txt</button>
+          </div>
+        </div>
+        <textarea id="extracted-textarea" readonly aria-label="Extracted PDF text"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Your files stay on your device — 100% processed inside your browser, never uploaded anywhere.</span>
+      <span class="footer-credit">
+        Built by <strong>Tejas</strong> &middot;
+        <a class="github-link" href="https://github.com/tejascommits" target="_blank" rel="noopener noreferrer">
+          <svg class="github-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          @tejascommits
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Client-side PDF libraries (free, zero-server execution) -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@pdfsmaller/pdf-encrypt/dist/pdf-encrypt.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
