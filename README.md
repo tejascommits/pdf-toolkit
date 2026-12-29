@@ -1,3 +1,14 @@
+---
+title: PDF Toolkit
+emoji: 📄
+colorFrom: indigo
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: Merge, split, rotate, extract, compress, and lock PDFs
+---
+
 # PDF Toolkit — Python Web Application
 
 A clean, local, offline-ready **PDF Toolkit** website built with **FastAPI**, **PyPDF**, **PyMuPDF**, **Pillow**, and vanilla HTML/CSS/JS.
