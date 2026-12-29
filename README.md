@@ -2,7 +2,7 @@
 
 A clean, local, offline-ready **PDF Toolkit** website built with **FastAPI**, **PyPDF**, **PyMuPDF**, **Pillow**, and vanilla HTML/CSS/JS.
 
-All files are processed in memory on your machine — nothing is uploaded to any external server.
+All files are processed in memory and are never stored on disk.
 
 ## Features (7 Tools)
 
